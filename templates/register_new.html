@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- ✅ Important for responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/register_new.css' %}">
+</head>
+
+<body>
+
+<div class="total">
+
+    <div class="register_part">
+        <form method="post">
+            {% csrf_token %}
+
+            <h3>Create Account</h3>
+
+            <input type="text" placeholder="Full Name" name="username">
+            <input type="email" placeholder="Email" name="email">
+            <input type="password" placeholder="Password" name="password">
+
+            <button class="signup_btn">Sign Up</button>
+        </form>
+
+        <p class="login">
+            Already have account?
+            <a href="{% url 'send_otp' %}">Login</a>
+        </p>
+    </div>
+
+    <div class="otherpart">
+        <h1>SHOPPING STARTS HERE</h1>
+        <h2>JOIN OUR STORE TODAY</h2>
+        <p>
+            Create your account and discover trending fashion,
+            new arrivals, and exclusive collections curated just for you.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

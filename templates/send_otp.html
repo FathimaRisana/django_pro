@@ -1,0 +1,26 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/send_otp.css' %}">
+</head>
+<body>
+<form method="post">
+    {% csrf_token %}
+    <div class="full">
+        <div class="first_part">
+            <h2>Verification</h2><br>
+            <!-- <p>email</p> -->
+            <label for="email">Please enter your email</label><br>
+            <input type="email" id="email" placeholder="Email" name="email"><br><br>
+            <button type="submit">Get OTP</button>
+</form>
+            <!-- <p>Don</p> -->
+        </div>
+
+    </div>
+</body>
+</html>

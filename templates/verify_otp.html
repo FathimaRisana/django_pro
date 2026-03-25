@@ -1,0 +1,26 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/verify_otp.css' %}">
+</head>
+<body>
+<form method="post">
+    {% csrf_token %}
+    <div class="full">
+        <div class="first_part">
+            <h2>Verification Code</h2><br>
+            <!-- <p>email</p> -->
+            <label for="">Enter the verification code</label><br>
+            <input  type="text" placeholder="" name="otp" maxlength="6"><br><br>
+            <button type="submit">Verify</button>
+</form>
+            <!-- <p>Don</p> -->
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- ✅ Responsive Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Glow Cart</title>
+
+    <!-- ✅ Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+}
+
+/* ================= HEADER ================= */
+.head{
+    background-color:#32a87f;
+    padding:9px 0;
+}
+
+/* Logo Text */
+.head h1{
+    text-align:center;
+    color:white;
+    font-size:50px;
+    letter-spacing:6px;
+    font-family:'Franklin Gothic Medium','Arial Narrow',Arial,sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar-nav .nav-link{
+    color:white !important;
+    font-size:18px;
+    margin-left:10px;
+}
+
+.navbar-nav .nav-link:hover{
+    color:black !important;
+}
+
+/* ================= CAROUSEL ================= */
+/* ================= CAROUSEL ================= */
+
+.carousel,
+.carousel-inner,
+.carousel-item{
+    width:100%;
+}
+
+/* Desktop */
+.carousel-item img{
+    width:100%;
+    height:80vh;
+    object-fit:cover;
+}
+
+/* Tablet */
+@media (max-width:992px){
+    .carousel-item img{
+        height:60vh;
+    }
+}
+
+/* Mobile */
+@media (max-width:768px){
+    .carousel-item img{
+        height:40vh;
+        object-fit:contain;
+    }
+}
+
+/* Small Mobile */
+@media (max-width:480px){
+    .carousel-item img{
+        height:30vh;
+    }
+}
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+    .head h1{
+        font-size:30px;
+        letter-spacing:3px;
+    }
+
+    .carousel-item img{
+        height:40vh;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="head">
+
+<h1>GLOW CART</h1>
+
+<!-- ✅ Responsive Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="{% url 'register_new' %}">Register</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="{% url 'login_new' %}">Login</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="{% url 'product' %}">Product</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Logout</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+</div>
+
+<!-- ================= CAROUSEL ================= -->
+<div class="container-fluid p-0">
+
+<div id="carouselExampleDark"
+     class="carousel slide"
+     data-bs-ride="carousel">
+
+<div class="carousel-indicators">
+<button type="button" data-bs-target="#carouselExampleDark"
+        data-bs-slide-to="0" class="active"></button>
+
+<button type="button" data-bs-target="#carouselExampleDark"
+        data-bs-slide-to="1"></button>
+
+<button type="button" data-bs-target="#carouselExampleDark"
+        data-bs-slide-to="2"></button>
+</div>
+
+<div class="carousel-inner">
+
+<div class="carousel-item active" data-bs-interval="2000">
+<img src="{% static 'images/carouimg1.png' %}"
+     class="d-block w-100">
+</div>
+
+<div class="carousel-item" data-bs-interval="2000">
+<img src="{% static 'images/carousimg2.png' %}"
+     class="d-block w-100">
+</div>
+
+<div class="carousel-item" data-bs-interval="2000">
+<img src="{% static 'images/carousimg3.png' %}"
+     class="d-block w-100">
+</div>
+
+</div>
+
+<button class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleDark"
+        data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleDark"
+        data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</div>
+
+<!-- ================= Bootstrap JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+
+</body>
+</html>

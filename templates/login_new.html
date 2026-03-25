@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/login_new.css' %}">
+</head>
+
+<body>
+
+<div class="fullview">
+
+    <!-- LEFT SIDE -->
+    <div class="leftside">
+        <h1>SHOP SMART</h1>
+        <h2>DISCOVER YOUR <br> STYLE</h2>
+
+        <p ><b>Where Fashion Meets Comfort</b></p>
+
+        <p>
+            Login now to explore curated collections, seasonal offers, and
+            handpicked styles created to enhance your everyday look.
+        </p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="loginpart">
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Email</label>
+            <input type="text" name="username" placeholder="Username">
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Password">
+
+            <a href="#" class="forget">Forgot Password?</a>
+
+            <button class="btn">SIGN IN</button>
+        </form>
+
+        <div class="div1">OR</div>
+
+        <button class="google_btn">
+            Sign in with Google
+        </button>
+
+        <img src="{% static 'images/google_image-removebg-preview(1).png' %}"
+             class="googl_image">
+
+        <p class="last_a">
+            Are you new?
+            <a href="#">Create an Account</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

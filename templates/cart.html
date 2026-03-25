@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<style>
+
+body{
+    font-family: sans-serif;
+    margin:20px;
+    background:#f9f9f9;
+}
+
+h1{
+    text-align:center;
+    letter-spacing:3px
+}
+
+/* table container for mobile scroll */
+.table-container{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ccc;
+    text-align:left;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+.total{
+    text-align:right;
+    font-weight:bold;
+    padding:15px;
+    font-size:18px;
+}
+
+a.button{
+    display:inline-block;
+    padding:10px 15px;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.remove-button{
+    color:red;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width:768px){
+
+    th,td{
+        padding:10px;
+        font-size:14px;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    .total{
+        text-align:center;
+    }
+
+}
+
+/* 📱 Extra Small Devices */
+@media (max-width:500px){
+
+    table, thead, tbody, th, td, tr{
+        display:block;
+        width:100%;
+    }
+
+    thead{
+        display:none;
+    }
+
+    tr{
+        background:#fff;
+        margin-bottom:15px;
+        padding:10px;
+        border-radius:8px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    td{
+        display:flex;
+        justify-content:space-between;
+        padding:8px 0;
+        border:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<div class="table-container">
+<table>
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Total Price</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+{% for item in cart_items %}
+<tr>
+<td>{{ item.product.name }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.get_total_price }}</td>
+<td>{{ item.price }}</td>
+<td>
+<a href="{% url 'remove_from_cart' item.id %}" class="remove-button">Remove</a>
+</td>
+</tr>
+
+{% empty %}
+<tr>
+<td colspan="5">Your cart is empty.</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+<div class="total">
+Total Price: ${{ total_price }}
+</div>
+
+<br>
+
+<a href="{% url 'product' %}" class="button">Back to Products</a>
+
+</body>
+</html>
